@@ -78,8 +78,9 @@ Write each entry file, a pool for each kind in the options file, with its
 
 ## The entries
 
-Ask the user once how involved they want to be with their theme's entries, and
-save their answer as Theme entries, in the Themes part of `%Settings`:
+When Theme entries, in the Themes part of `%Settings`, is empty, ask the user
+how involved they want to be with their theme's entries, and save their answer
+there:
 
 | Theme entries   | How an entry gets its yes                                 |
 | --------------- | --------------------------------------------------------- |

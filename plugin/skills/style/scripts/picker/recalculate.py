@@ -6,7 +6,7 @@ from datetime import date
 from message_history import MessageHistory
 from theme import PERSPECTIVE_ROLE, SPEAKER_ROLE, EntryFile, Theme
 
-LINES_AT_HALF_WEIGHT = 3
+LINES_AN_ENTRY_IS_WORTH = 3
 LEAST_SPEAKER_RATE = 0.6
 SCORE_CHANGE_BY_VERDICT = {"acted": 0.1, "ignored": -0.1}
 SCORE_CHANGE_BY_FEEDBACK = {"keep": 0.25, "stale": -0.5}
@@ -58,10 +58,8 @@ class Recalculation:
 
     @staticmethod
     def _weight_for(line_count):
-        if not line_count:
-            return 1.0
-
-        return round(line_count / (line_count + LINES_AT_HALF_WEIGHT), 2)
+        material = line_count + LINES_AN_ENTRY_IS_WORTH
+        return round(material / (material + LINES_AN_ENTRY_IS_WORTH), 2)
 
     @staticmethod
     def _speaker_rate_for(speakers, other_perspectives):

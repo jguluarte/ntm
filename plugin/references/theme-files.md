@@ -174,7 +174,7 @@ pools:
     roles: [speaker]
     entries:
       detective:
-        weight: 0.57
+        weight: 0.7
         score: 0.2
 
   shared_lines:
@@ -182,7 +182,7 @@ pools:
     roles: [reference]
     entries:
       any_time:
-        weight: 0.25
+        weight: 0.57
         score: 0.0
 
   scenes:
@@ -190,18 +190,18 @@ pools:
     roles: [perspective, reference]
     entries:
       stakeout:
-        weight: 1.0
+        weight: 0.5
         score: 0.1
 ```
 
 The recalculation, a script, computes every number here. An entry without a
 `weight` weighs 1, and one without a `score` scores 0.
 
-| Field          | What it is                                                                           |
-| -------------- | ------------------------------------------------------------------------------------ |
-| `speaker_rate` | How often the perspective is a speaker, from 0 to 1; one for the theme               |
-| `weight`       | How likely the entry is to be drawn: 1 without lines or riffs, less the fewer it has |
-| `score`        | How well messages built on the entry landed, from the message history                |
+| Field          | What it is                                                                                    |
+| -------------- | --------------------------------------------------------------------------------------------- |
+| `speaker_rate` | How often the perspective is a speaker, from 0 to 1; one for the theme                        |
+| `weight`       | How likely the entry is to be drawn: a half with no lines or riffs, more with each one it has |
+| `score`        | How well messages built on the entry landed, from the message history                         |
 
 ## The terminology file
 

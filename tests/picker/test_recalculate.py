@@ -21,10 +21,10 @@ class RecalculationTest(unittest.TestCase):
 
         recalculation.weigh_entries([entry_file])
 
-        self.assertEqual(0.25, theme.weight_of("characters/one_line"))
-        self.assertEqual(0.5, theme.weight_of("characters/three_lines"))
-        self.assertEqual(0.75, theme.weight_of("characters/nine_lines"))
-        self.assertEqual(1.0, theme.weight_of("characters/no_lines"))
+        self.assertEqual(0.5, theme.weight_of("characters/no_lines"))
+        self.assertEqual(0.57, theme.weight_of("characters/one_line"))
+        self.assertEqual(0.67, theme.weight_of("characters/three_lines"))
+        self.assertEqual(0.8, theme.weight_of("characters/nine_lines"))
 
     def test_a_speaker_is_the_perspective_at_least_6_times_in_10(self):
         theme = Theme(baker_street.OPTIONS)

@@ -5,8 +5,9 @@ description: >-
     Keeps your reminders changing week to week. It chooses, from your theme, who
     or what tells each one and what it draws on, and chooses again when those
     run out or you build a new theme. It also checks your theme's size: when it
-    has too few entries for the messages you get, your weekly message says so.
-    Your weekly setup runs it for you. It draws 25 picks from a theme's
+    has too few entries for the messages you get, it adds a few each week if you
+    chose Surprise me, or else your weekly setup tells you how to grow it. Your
+    weekly setup runs it for you. It draws 25 picks from a theme's
     `%Theme-options` into `%Theme-picks`, which each message takes its pick
     from; for the weekly setup job, it first runs ntm:recalculate-theme-scores.
     Also run by ntm:style when the picks run out, and by ntm:theme-builder for
@@ -83,12 +84,43 @@ thin: 30 perspectives and 41 references; the floor is 44 of each and the aim 88
 ```
 
 A theme under the floor is thin: its reminders repeat within a fortnight.
-Whatever this step prints, the picks stay saved.
+Whatever this step or the next prints, the picks stay saved.
+
+### 5. Grow a thin theme
+
+For the weekly setup job, when the check printed `thin:`, Theme entries, in the
+Themes part of `%Settings`, says what happens.
+
+With Surprise me, the user's yes covers new entries: write 6 of them yourself,
+from what you know of the theme's world. Read the theme's root, and The entries
+in the theme guide,
+`${CLAUDE_PLUGIN_ROOT}/skills/theme-builder/references/theme.md`. Write each
+entry as it says, in a kind that draws what the check found under the floor (a
+speaker is a perspective), under a slug its pool doesn't list. Read the entry
+file of each kind you write in, for its shape. Write its text, exactly as read,
+to a file named for its database in the working folder, and add the entries to
+it. Add each slug to its pool in the options file. Then work out the theme's
+weights again:
+
+```
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/style/scripts/picker/recalculate.py start \
+    --options <the file> <each entry file you added to>
+```
+
+It prints `saved: <the options file>`. Save the text of each entry file you
+added to, and of the options file as the script wrote it, as the `yaml` block of
+its database. Anything else it prints, or a part of this you can't do, means the
+theme didn't grow: save none of it, and keep the `Recalculation FAILED:` line or
+`Refresh-picks FAILED: <why>` for the result.
+
+With any other choice, write nothing, and add a line to the job's final reply
+saying in plain words that `/ntm:theme-builder` can grow the theme.
 
 ## Result
 
 For a job, return `Refreshed <Theme>-picks.yaml: 25 picks`, then
-`<Theme> size: ` and the line the size check printed. For the weekly setup job,
+`<Theme> size: ` and the line the size check printed, then, when step 5 grew the
+theme, `Grew <Theme>: 6 entries`, or its failure line. For the weekly setup job,
 the lines of `ntm:recalculate-theme-scores` come first. In chat, tell the user
 the theme's size in plain words, and when it's thin, that `/ntm:theme-builder`
 can grow it.

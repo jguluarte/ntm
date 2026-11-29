@@ -128,8 +128,9 @@ ready?"
 Keeps your reminders changing week to week. It chooses, from your theme, who or
 what tells each one and what it draws on, and chooses again when those run out
 or you build a new theme. It also checks your theme's size: when it has too few
-entries for the messages you get, your weekly message says so. Your weekly setup
-runs it for you.
+entries for the messages you get, it adds a few each week if you chose Surprise
+me, or else your weekly setup tells you how to grow it. Your weekly setup runs
+it for you.
 
 ### `ntm:recalculate-theme-scores`
 

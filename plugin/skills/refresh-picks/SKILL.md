@@ -121,9 +121,11 @@ saying in plain words that `/ntm:theme-builder` can grow the theme.
 For a job, return `Refreshed <Theme>-picks.yaml: 25 picks`, then
 `<Theme> size: ` and the line the size check printed, then, when step 5 grew the
 theme, `Grew <Theme>: 6 entries`, or its failure line. For the weekly setup job,
-the lines of `ntm:recalculate-theme-scores` come first. In chat, tell the user
-the theme's size in plain words, and when it's thin, that `/ntm:theme-builder`
-can grow it.
+the lines of `ntm:recalculate-theme-scores` come first, and a theme the check
+found thin is one more fact for the week's message: it has too few entries for
+the messages they get, so its reminders repeat. In chat, tell the user the
+theme's size in plain words, and when it's thin, that `/ntm:theme-builder` can
+grow it.
 
 Any output from the draw other than the picks, or a step you can't do before the
 picks are saved, means it failed: save no picks, and end with the

@@ -6,6 +6,8 @@ from theme import Theme
 
 SEED = 3
 RUNS = 10
+REPERTORY_PERSPECTIVES = 8
+EVEN_PAIRS = 6
 
 
 def seeded_theme(theme):
@@ -70,11 +72,9 @@ class RestingTest(unittest.TestCase):
 
 
 class NoRepeatTest(unittest.TestCase):
-    PERSPECTIVES = 8
-
     def test_no_entry_comes_back_while_others_can_be_drawn(self):
         picker = Picker(seeded_theme(repertory.OPTIONS))
-        picks = [picker.pick() for _ in range(self.PERSPECTIVES // 2)]
+        picks = [picker.pick() for _ in range(REPERTORY_PERSPECTIVES // 2)]
         names = [option.name for pick in picks for option in pick]
 
         self.assertEqual(len(names), len(set(names)), names)
@@ -97,11 +97,9 @@ class NoRepeatTest(unittest.TestCase):
 
     def test_a_pair_comes_back_only_when_every_pair_is_drawn(self):
         picker = Picker(seeded_theme(casebook.EVEN))
-        every_pair = 2 * 3
+        picks = [picker.pick() for _ in range(EVEN_PAIRS)]
 
-        picks = [picker.pick() for _ in range(every_pair)]
-
-        self.assertEqual(every_pair, len(set(picks)))
+        self.assertEqual(EVEN_PAIRS, len(set(picks)))
 
 
 class PickTextTest(unittest.TestCase):

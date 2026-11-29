@@ -101,8 +101,8 @@ evening after a win. Write each entry so any message can use it. Each entry
 stands alone: the writer never sees earlier messages, so a story can't continue
 from one message to the next.
 
-Every line an entry quotes is one their world really has: one the user gives,
-one you know, or one research found.
+Every line an entry quotes is one their world really has: one the user gives, or
+one you know.
 
 Add each entry to its entry file and to its kind's pool in the options file.
 

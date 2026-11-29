@@ -74,9 +74,9 @@ plain words, such as a win.
 Look up the perspective's and the reference's entries. A line or riff from
 either may be used, bent to fit the message; none has to be. Drawing on an entry
 doesn't mean naming it. When you name one, use as much of its name as the user
-needs to know who or what it is. When either entry is marked `sincere`, write
-the message straight, with no joke at that entry's expense, whatever the levels
-say.
+needs to know who or what it is. When either entry is marked `sincere`, play
+that entry straight, with no joke at its expense; the levels still set how hard
+the user is pressed.
 
 Each version covers every task and does what the sender's rule asks. Tasks that
 belong together may be told as one thing. The reference colours the message, as

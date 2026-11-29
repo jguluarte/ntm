@@ -94,10 +94,10 @@ A theme is sized to the user's Messages a week, in the Themes part of
 `%Settings`. For each of those messages, write at least 2 perspectives and 2
 references, and aim for 4 of each, so an entry comes back about once a month.
 
-Favour entries that can be used many ways. A pick goes to whichever message
-comes next, a morning with nothing done or an evening after a win. Write each
-entry so any message can use it. Each entry stands alone: the writer never sees
-earlier messages, so a story can't continue from one message to the next.
+A pick goes to whichever message comes next, a morning with nothing done or an
+evening after a win. Write each entry so any message can use it. Each entry
+stands alone: the writer never sees earlier messages, so a story can't continue
+from one message to the next.
 
 Every line an entry quotes is one their world really has: one the user gives,
 one you know, or one research found.

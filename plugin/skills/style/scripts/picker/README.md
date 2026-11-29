@@ -25,9 +25,12 @@ first pick.
 scores of each message's picks by its `verdict` and `feedback`, for the
 history's lines sent on or after `--since`. Both print `saved: <file>`.
 
-`check` prints one line: `ok:` or `thin:`, with how many perspectives and
-references the theme draws from, counted as equally likely entries, and the 2
-and 4 of each per message a week it needs and aims for.
+`check` counts each role's entries as the number of equally likely ones that
+would repeat as often, 1 over the sum of each entry's squared chance of being
+drawn, so weights, scores and the speaker rate all move it. It prints one line:
+`ok:` or `thin:`, with how many perspectives and references the theme draws
+from, counted as equally likely entries, and the 2 and 4 of each per message a
+week it needs and aims for.
 
 A failure prints one `Picker FAILED:` or `Recalculation FAILED:` line on stderr
 and exits 1.

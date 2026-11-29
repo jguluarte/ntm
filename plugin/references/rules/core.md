@@ -87,9 +87,10 @@ and skills read the part they need.
 ### Themes
 
 A user has one or more themes, each a set of files named after it. The Themes
-part of `%Settings` lists them and names this week's. In a run, each name below
-means the file of the theme the run names, or else of this week's theme;
-`references/theme-files.md` gives each file's shape.
+part of `%Settings` lists them and names this week's, with how many messages a
+week they're sized to and how the user wants to see a theme's entries. In a run,
+each name below means the file of the theme the run names, or else of this
+week's theme; `references/theme-files.md` gives each file's shape.
 
 | Name               | Example                       | What it is                                              |
 | ------------------ | ----------------------------- | ------------------------------------------------------- |

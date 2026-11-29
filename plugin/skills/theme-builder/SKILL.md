@@ -2,9 +2,10 @@
 name: theme-builder
 description: >-
     Builds a theme with you from something you enjoy, like a show or a book.
-    Setup runs it for your first theme; run it again any time you want another.
-    Run by you in chat ("build me a new theme", "add a theme from another
-    show").
+    Setup runs it for your first theme; run it again any time you want another,
+    or to grow one you have when its reminders start to repeat. Run by you in
+    chat ("build me a new theme", "add a theme from another show", "grow my
+    theme").
 ---
 
 # ntm:theme-builder

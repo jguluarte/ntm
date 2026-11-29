@@ -45,9 +45,8 @@ session's working folder, exactly as read, never from memory.
 
 Write the text of the `jsonl` block of this theme's `%Message-history` to a file
 named for its database, such as `Casebook-message-history.jsonl`, in the same
-folder, exactly as read. The draw rests what the user saw in the last week, so
-the new picks don't bring it straight back. With no history, leave `--history`
-and `--since` out of the draw.
+folder, exactly as read. With no history, leave `--history` and `--since` out of
+the draw.
 
 ### 3. Draw the week's picks
 
@@ -59,11 +58,10 @@ python3 ${CLAUDE_PLUGIN_ROOT}/skills/style/scripts/picker/pick_list.py draw \
     --history <the history file> --since <date>
 ```
 
-No entry comes back in the list until every other one that could take its place
-has had a turn, and no two entries are paired twice while another pairing is
-left.
-
-It prints the picks as a YAML list, in the order drawn:
+The draw keeps an entry out, one from the last week's messages included, until
+every other one that could take its place has had a turn, and pairs no two
+entries twice while another pairing is left. It prints the picks as a YAML list,
+in the order drawn:
 
 ```
 - perspective: characters/detective
@@ -79,15 +77,16 @@ replacing the list there, or creating `%Theme-picks` when there is none.
 
 ### 5. Check the theme's variety
 
-With Messages a week from the Themes part of `%Settings`, run:
+When Messages a week, in the Themes part of `%Settings`, is empty, skip this
+step. Otherwise, run:
 
 ```
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/style/scripts/picker/variety.py check \
     --options <the file> --messages-a-week <messages a week>
 ```
 
-It prints one line, starting `ok:` or `thin:`. When Messages a week is empty,
-skip this step. Its failure doesn't fail the refresh: the picks are saved.
+It prints one line, starting `ok:` or `thin:`. Anything else is its failure,
+which doesn't fail the refresh: the picks are saved.
 
 ## Result
 

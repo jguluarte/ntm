@@ -3,15 +3,6 @@ import sys
 
 
 class Resting:
-    """The entries drawn lately, which sit out while others can be drawn.
-
-    An entry rests from the moment it's drawn, whichever role it was drawn
-    for, so none comes back until every other entry that could take its
-    place has had a turn. When every candidate is resting, a repeat can't
-    be helped: the half that has rested longest wakes, so the repeat is
-    never one of the latest.
-    """
-
     def __init__(self, entry_names=()):
         self._names = []
 
@@ -36,13 +27,6 @@ class Resting:
 
 
 class Picker:
-    """Draws picks, none of which repeats while another can be drawn.
-
-    `sent_lately` holds the picks the user has just seen, oldest first, each
-    a perspective's name and a reference's name. Their entries rest from the
-    first draw, and no new pick pairs the same two again.
-    """
-
     def __init__(self, theme, sent_lately=()):
         self.theme = theme
         self._pairs = set(sent_lately)

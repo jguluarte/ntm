@@ -82,14 +82,15 @@ When Theme entries, in the Themes part of `%Settings`, is empty, ask the user
 how involved they want to be with their theme's entries, and save their answer
 there:
 
-| Theme entries   | How an entry gets its yes                                 |
-| --------------- | --------------------------------------------------------- |
-| With me         | You and the user write it together                        |
-| A few at a time | You offer a few at a time, and they say yes or no to each |
-| Surprise me     | One yes, up front; they never see the entries             |
+| Theme entries   | How an entry gets its yes                                                                        |
+| --------------- | ------------------------------------------------------------------------------------------------ |
+| With me         | You and the user write it together                                                               |
+| A few at a time | You offer a few at a time, and they say yes or no to each                                        |
+| Surprise me     | One yes up front, for entries now and a few a week while the theme is short; they never see them |
 
 When they choose Surprise me, ask for its yes in words a simple yes answers:
-you'll write entries true to their world, and keep them a surprise.
+you'll write entries true to their world now, add a few each week while the
+theme is short of its size, and keep them all a surprise.
 
 A theme is sized to the user's Messages a week, in the Themes part of
 `%Settings`. For each of those messages, write at least 2 perspectives and 2

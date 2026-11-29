@@ -90,7 +90,8 @@ Whatever this step prints, the picks stay saved.
 For a job, return `Refreshed <Theme>-picks.yaml: 25 picks`, then
 `<Theme> size: ` and the line the size check printed. For the weekly setup job,
 the lines of `ntm:recalculate-theme-scores` come first. In chat, tell the user
-the theme's size in plain words.
+the theme's size in plain words, and when it's thin, that `/ntm:theme-builder`
+can grow it.
 
 Any output from the draw other than the picks, or a step you can't do before the
 picks are saved, means it failed: save no picks, and end with the

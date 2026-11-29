@@ -103,3 +103,10 @@ Every line an entry quotes is one their world really has: one the user gives,
 one you know, or one research found.
 
 Add each entry to its entry file and to its kind's pool in the options file.
+
+## Growing a theme
+
+To grow one of their themes, check its size as steps 1 and 4 of
+`ntm:refresh-picks` say. Then write entries as The entries says, until its
+perspectives and its references both reach the aim the check printed, or the
+user says stop. Keep every entry it already has.

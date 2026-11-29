@@ -3,8 +3,9 @@ name: theme-builder
 description: >-
     Builds a theme with you from something you enjoy, like a show or a book.
     Setup runs it for your first theme; run it again any time you want another.
-    Run by you in chat ("build me a new theme", "add a theme from another
-    show").
+    It can also add to a theme you have, so its reminders repeat less. Run by
+    you in chat ("build me a new theme", "add a theme from another show", "grow
+    my theme", "add more to my theme").
 ---
 
 # ntm:theme-builder
@@ -34,6 +35,10 @@ with its result line.
 A theme's root is a YAML database with a `theme` part. One that All themes, in
 `%Settings`, doesn't list is unfinished: offer to pick it up where its files
 leave off.
+
+When they ask to grow or add to one of their themes, or for its reminders to
+repeat less, grow it as the theme guide's Growing a theme says. Then follow only
+steps 3 and 4, and the Result.
 
 ## Building the theme
 
@@ -122,4 +127,4 @@ a line, with what it returned, and go on: the theme stays on.
 ## Result
 
 Tell the user in a line that their theme is switched on, and where its files
-live.
+live. After growing a theme, tell them instead how many entries it gained.

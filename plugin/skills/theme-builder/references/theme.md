@@ -78,21 +78,28 @@ Write each entry file, a pool for each kind in the options file, with its
 
 ## The entries
 
-Ask the user how involved they would like to be with their theme's content. When
-they want less of a part in it, offer entries a few at a time, for a yes or no
-on each.
+Ask the user once how involved they want to be with their theme's entries, and
+save their answer as Theme entries, in the Themes part of `%Settings`:
+
+| Theme entries   | How an entry gets its yes                                 |
+| --------------- | --------------------------------------------------------- |
+| With me         | You and the user write it together                        |
+| A few at a time | You offer a few at a time, and they say yes or no to each |
+| Surprise me     | One yes, up front; they never see the entries             |
+
+When they choose Surprise me, ask for its yes in words a simple yes answers:
+you'll write entries true to their world, and keep them a surprise.
 
 A theme is sized to the user's Messages a week, in the Themes part of
 `%Settings`. For each of those messages, write at least 2 perspectives and 2
-references with them, and aim for 4 of each, so an entry comes back about once a
-month.
+references, and aim for 4 of each, so an entry comes back about once a month.
 
 Favour entries that can be used many ways. A pick goes to whichever message
 comes next, a morning with nothing done or an evening after a win. Write each
 entry so any message can use it. Each entry stands alone: the writer never sees
 earlier messages, so a story can't continue from one message to the next.
 
-Every quote or line comes from the user: they say it, or confirm that one you
-offer is true to their world.
+Every line an entry quotes is one their world really has: one the user gives,
+one you know, or one research found.
 
 Add each entry to its entry file and to its kind's pool in the options file.

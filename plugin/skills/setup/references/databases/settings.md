@@ -68,10 +68,14 @@ Claude's built-in browser
 is that title without `.yaml`. Leave This week's theme and All themes empty:
 `ntm:theme-builder` fills them in when it switches a theme on. Messages a week
 is how many messages in their style their jobs send in a week: each reminder on
-each day it runs, plus the weekly message, such as 16. -->
+each day it runs, plus the weekly message, such as 16. Leave Theme entries
+empty too: it is how involved the user wants to be with a theme's entries, With
+me, A few at a time or Surprise me, and `ntm:theme-builder` fills it in when it
+asks. -->
 
 - This week's theme:
 - Messages a week:
+- Theme entries:
 
 ### All themes
 

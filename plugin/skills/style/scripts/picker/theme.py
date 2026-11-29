@@ -113,15 +113,11 @@ class Theme:
         self._other_perspectives = self._read_options(PERSPECTIVE_ROLE)
         self._references = self._read_options(REFERENCE_ROLE)
 
-    def perspective_lottery(self):
-        speaker_rate = self.speaker_rate
-        draw_weights = {
-            **self._scaled_to(speaker_rate, self._speakers),
-            **self._scaled_to(1 - speaker_rate, self._other_perspectives),
-        }
-        return self._lottery_of(draw_weights)
+    @property
+    def perspectives(self):
+        return self._speakers + self._other_perspectives
 
-    def reference_lottery_outside(self, kind):
+    def references_outside(self, kind):
         references = [
             option for option in self._references if option.kind != kind
         ]
@@ -129,14 +125,31 @@ class Theme:
         if not references:
             raise MissingReference(kind)
 
+        return references
+
+    def perspective_lottery(self, perspectives):
+        speakers = [
+            option for option in perspectives if option in self._speakers
+        ]
+        others = [
+            option for option in perspectives if option not in self._speakers
+        ]
+        speaker_rate = self.speaker_rate
+        draw_weights = {
+            **self._scaled_to(speaker_rate, speakers),
+            **self._scaled_to(1 - speaker_rate, others),
+        }
+        return self._lottery_of(draw_weights)
+
+    def reference_lottery(self, references):
         draw_weights = {option: option.draw_weight for option in references}
         return self._lottery_of(draw_weights)
 
-    def draw_perspective(self):
-        return self.perspective_lottery().draw()
+    def draw_perspective(self, perspectives):
+        return self.perspective_lottery(perspectives).draw()
 
-    def draw_reference_outside(self, kind):
-        return self.reference_lottery_outside(kind).draw()
+    def draw_reference(self, references):
+        return self.reference_lottery(references).draw()
 
     def entries_from(self, file_name):
         names = []

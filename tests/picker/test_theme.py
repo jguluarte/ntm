@@ -10,27 +10,34 @@ from theme import InvalidTheme, MissingReference, Theme
 class PerspectiveTest(unittest.TestCase):
     def test_the_perspective_is_a_speaker_at_the_speaker_rate(self):
         theme = Theme(baker_street.OPTIONS)
-        lottery = theme.perspective_lottery()
+        lottery = theme.perspective_lottery(theme.perspectives)
         chances = lottery.chance_by_candidate.items()
         chance_by_name = {option.name: chance for option, chance in chances}
 
         self.assertAlmostEqual(0.4, chance_by_name["characters/detective"])
         self.assertAlmostEqual(0.6, chance_by_name["scenes/stakeout"])
 
+    def test_only_the_perspectives_handed_over_are_drawn(self):
+        theme = Theme(baker_street.OPTIONS)
+        detective, stakeout = theme.perspectives
+        lottery = theme.perspective_lottery([stakeout])
+
+        self.assertEqual({stakeout: 1.0}, lottery.chance_by_candidate)
+
 
 class ReferenceTest(unittest.TestCase):
     def test_a_reference_comes_from_outside_the_perspectives_pool(self):
         theme = Theme(baker_street.OPTIONS)
-        lottery = theme.reference_lottery_outside("scenes")
-        names = [option.name for option in lottery.chance_by_candidate]
+        references = theme.references_outside("scenes")
+        names = [option.name for option in references]
 
         expected = ["shared_lines/any_time"]
         self.assertEqual(expected, names)
 
     def test_a_speakers_reference_comes_from_every_reference_pool(self):
         theme = Theme(baker_street.OPTIONS)
-        lottery = theme.reference_lottery_outside("characters")
-        names = [option.name for option in lottery.chance_by_candidate]
+        references = theme.references_outside("characters")
+        names = [option.name for option in references]
 
         expected = ["shared_lines/any_time", "scenes/stakeout"]
         self.assertEqual(expected, names)
@@ -39,7 +46,7 @@ class ReferenceTest(unittest.TestCase):
         theme = Theme(casebook.SPEAKERS_ONLY)
 
         with self.assertRaises(MissingReference) as raised:
-            theme.reference_lottery_outside("narrators")
+            theme.references_outside("narrators")
 
         expected = "no reference outside narrators"
         self.assertEqual(expected, str(raised.exception))
@@ -48,7 +55,7 @@ class ReferenceTest(unittest.TestCase):
 class ChanceTest(unittest.TestCase):
     def test_a_chance_is_the_weight_times_2_to_the_score_over_the_total(self):
         theme = Theme(casebook.WEIGHTED)
-        lottery = theme.perspective_lottery()
+        lottery = theme.perspective_lottery(theme.perspectives)
         chances = lottery.chance_by_candidate.items()
         chance_by_name = {option.name: chance for option, chance in chances}
 
@@ -65,7 +72,7 @@ class ChanceTest(unittest.TestCase):
 class DrawTest(unittest.TestCase):
     def test_a_draw_returns_the_only_option_weighing_above_0(self):
         theme = Theme(casebook.MOSTLY_WEIGHTLESS)
-        option = theme.draw_perspective()
+        option = theme.draw_perspective(theme.perspectives)
 
         expected = "scenes/dawn"
         self.assertEqual(expected, option.name)

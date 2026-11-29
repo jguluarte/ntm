@@ -84,9 +84,10 @@ renames or drops them.
 Give every kind that isn't a speaker the keys that let one entry carry many
 messages: what it is, how it plays out in the world, and how to set a task in
 it, such as a scene's staging or a moment's callback. A name and one sentence
-gives the writer nothing to vary across its versions. A key that says which
-messages an entry fits, such as morning or a slipped task, helps the writer
-choose how to use it; the picker doesn't read it.
+gives the writer nothing to vary across its versions. The picks keep a theme's
+beats changing over time, whatever the day holds: a pick is taken by whichever
+message comes next, a morning with nothing done or an evening after a win. Write
+each entry so any message can use it.
 
 The writer never sees earlier messages, so an entry can't carry a story it makes
 up from one message to the next, such as an island of the week with its own

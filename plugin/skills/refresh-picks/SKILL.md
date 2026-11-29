@@ -84,49 +84,56 @@ thin: 30 perspectives and 41 references; the floor is 44 of each and the aim 88
 ```
 
 A theme under the floor is thin: its reminders repeat within a fortnight.
-Whatever this step or the next prints, the picks stay saved. For the weekly
-setup job, a thin theme is one more fact for the week's message: it has too few
-entries for the messages they get, so its reminders repeat; or, when step 5 grew
-it, it gained entries, so they repeat less.
+Whatever this step or the next prints, the picks stay saved.
 
 ### 5. Grow a thin theme
 
 For the weekly setup job, when the check printed `thin:`, Theme entries, in the
-Themes part of `%Settings`, says what happens.
+Themes part of `%Settings`, says what the run does, and the one more fact the
+week's message gets:
 
-With Surprise me, the user's yes covers new entries: write 6 of them yourself,
-from what you know of the theme's world. Read the theme's root, and The entries
-in the theme guide,
-`${CLAUDE_PLUGIN_ROOT}/skills/theme-builder/references/theme.md`. Write each
-entry as it says, in a kind that draws what the check found under the floor (a
-speaker is a perspective), under a slug its pool doesn't list. Read the entry
-file of each kind you write in, for its shape. Write its text, exactly as read,
-to a file named for its database in the working folder, and add the entries to
-it. Add each slug to its pool in the options file. Then work out the theme's
-weights again:
+| Theme entries           | The run          | The week's message gets                                            |
+| ----------------------- | ---------------- | ------------------------------------------------------------------ |
+| Surprise me             | Writes 6 entries | The theme gained entries; from next week its reminders repeat less |
+| Anything else, or empty | Writes nothing   | Too few entries for the messages they get, so its reminders repeat |
+
+With anything else, or empty, add a line to the job's final reply saying in
+plain words that `/ntm:theme-builder` can grow the theme.
+
+With Surprise me, the user's yes covers these entries, and you write them from
+what you know of the theme's world. The theme guide,
+`${CLAUDE_PLUGIN_ROOT}/skills/theme-builder/references/theme.md`, says what an
+entry holds: the table of keys in The kinds, and the paragraphs in The entries
+on writing each entry so any message can use it and on the lines it quotes.
+
+1. Find the kinds whose pools draw what the check found under the floor. A
+   speaker counts as a perspective.
+2. Read the theme's root, and the entry file of each of those kinds.
+3. Write each of those entry files to a file named for its database in the
+   working folder, exactly as read.
+4. Add 6 entries to them as the guide says, each under a slug its pool doesn't
+   list, and add each slug to its pool in the options file.
+5. Work out the theme's weights again with the script below.
+6. When it prints `saved: <the options file>`, save the text of each entry file
+   you added to, and of the options file, as the `yaml` block of its database.
 
 ```
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/style/scripts/picker/recalculate.py start \
     --options <the file> <each entry file you added to>
 ```
 
-It prints `saved: <the options file>`. Save the text of each entry file you
-added to, and of the options file as the script wrote it, as the `yaml` block of
-its database. Anything else it prints, or a part of this you can't do, means the
-theme didn't grow: save none of it, and keep the `Recalculation FAILED:` line or
-`Refresh-picks FAILED: <why>` for the result.
-
-With any other choice, write nothing, and add a line to the job's final reply
-saying in plain words that `/ntm:theme-builder` can grow the theme.
+Anything else it prints, or a step you can't do, means the theme didn't grow:
+save none of it, and the week's message gets the thin fact. Keep the
+`Recalculation FAILED:` line or `Refresh-picks FAILED: <why>` for the result.
 
 ## Result
 
 For a job, return `Refreshed <Theme>-picks.yaml: 25 picks`, then
-`<Theme> size: ` and the line the size check printed, then, when step 5 grew the
-theme, `Grew <Theme>: 6 entries`, or its failure line. For the weekly setup job,
-the lines of `ntm:recalculate-theme-scores` come first. In chat, tell the user
-the theme's size in plain words, and when it's thin, that `/ntm:theme-builder`
-can grow it.
+`<Theme> size: ` and the line the size check printed. For the weekly setup job,
+the lines of `ntm:recalculate-theme-scores` come first, and
+`Grew <Theme>: 6 entries`, or step 5's failure line, comes last. In chat, tell
+the user the theme's size in plain words, and when it's thin, that
+`/ntm:theme-builder` can grow it.
 
 Any output from the draw other than the picks, or a step you can't do before the
 picks are saved, means it failed: save no picks, and end with the

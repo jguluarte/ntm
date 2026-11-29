@@ -17,8 +17,7 @@ keep changing. Tell them when their world is thin.
 ## The world
 
 Their world, where they sit in it, and who talks to them. Then what makes them
-open a reminder: a joke, a jab, a running bit, a story that picks up where
-yesterday left off. Several can combine.
+open a reminder: a joke, a jab, a running bit. Several can combine.
 
 Ask how their day maps onto the world, if it does at all: the weekly plan, and
 the morning, afternoon and evening reminders. The intro's example is one way;
@@ -51,12 +50,24 @@ decides how many each has. Most themes start from these:
 | 3rd   | A task has slipped twice | A big win: a project finished |
 | 4th   | A task has kept slipping |                               |
 
+Set entries aside for a `finishing_tasks` level only when it's rare, such as a
+win or a big win, since the writer reads them for every message at that level.
+Entries for a finished task, which is everyday, go in the pools.
+
 ## The kinds
 
 Derive the theme's kinds from the world's own material, as the user describes it
 and as you know it. Propose kinds, each with an `about` saying what an entry is
 and how a message uses one, and the keys its entries share. The user keeps,
 renames or drops them.
+
+Choose keys that hold enough to write from many times, a different way each
+time:
+
+| Entry     | What its keys hold                                                          |
+| --------- | --------------------------------------------------------------------------- |
+| A speaker | How they sound, and at least 5 lines or riffs                               |
+| Any other | What it is, how it plays out in the world, and how to turn it toward a task |
 
 Write each entry file, a pool for each kind in the options file, with its
 `roles`, and the root's `files`.
@@ -67,8 +78,15 @@ Ask the user how involved they would like to be with their theme's content. When
 they want less of a part in it, offer entries a few at a time, for a yes or no
 on each.
 
-Write a few entries of each kind with them, about 20 in all. Favour ones that
-can be used many ways, such as a running scene that moves forward.
+A theme is sized to the user's Messages a week, in the Themes part of
+`%Settings`. For each of those messages, write at least 2 perspectives and 2
+references with them, and aim for 4 of each, so an entry comes back about once a
+month.
+
+Favour entries that can be used many ways. A pick goes to whichever message
+comes next, a morning with nothing done or an evening after a win. Write each
+entry so any message can use it. Each entry stands alone: the writer never sees
+earlier messages, so a story can't continue from one message to the next.
 
 Every quote or line comes from the user: they say it, or confirm that one you
 offer is true to their world.

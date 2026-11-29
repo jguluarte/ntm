@@ -1,6 +1,8 @@
+import tempfile
 import unittest
+from pathlib import Path
 
-from fixtures import baker_street, casebook
+from fixtures import baker_street, casebook, witness_statements
 from picker import Picker, Turns, pick_text, reporting_failures
 from theme import Theme
 
@@ -32,19 +34,6 @@ class PickTest(unittest.TestCase):
 
         self.assertGreater(len(picks), 1)
 
-    def test_no_entry_comes_back_while_another_can_take_its_place(self):
-        theme = seeded_theme(casebook.EVEN)
-        picker = Picker(theme)
-        picks = [picker.pick() for _ in range(3)]
-        names = [tuple(option.name for option in pick) for pick in picks]
-
-        expected = [
-            ("characters/host", "scenes/dusk"),
-            ("narrators/chorus", "scenes/noon"),
-            ("characters/host", "scenes/dawn"),
-        ]
-        self.assertEqual(expected, names)
-
     def test_an_entry_waits_its_turn_in_either_role(self):
         theme = seeded_theme(baker_street.OPTIONS)
         picker = Picker(theme)
@@ -57,7 +46,7 @@ class PickTest(unittest.TestCase):
         ]
         self.assertEqual(expected, names)
 
-    def test_no_pair_comes_back_while_another_reference_can_be_drawn(self):
+    def test_no_entry_or_pair_repeats_while_another_can_take_its_place(self):
         theme = seeded_theme(casebook.EVEN)
         picker = Picker(theme)
         picks = [picker.pick() for _ in range(6)]
@@ -73,39 +62,64 @@ class PickTest(unittest.TestCase):
         ]
         self.assertEqual(expected, names)
 
+    def test_a_perspective_paired_with_all_it_can_draw_repeats_a_pair(self):
+        folder = self.enterContext(tempfile.TemporaryDirectory())
+        options = Path(folder) / "Even-options.yaml"
+        even = Theme(casebook.EVEN)
+        even.set_weight("scenes/dusk", 0)
+        even.save(options)
+        theme = seeded_theme(options)
+        picker = Picker(theme)
+        picks = [picker.pick() for _ in range(5)]
+        names = [tuple(option.name for option in pick) for pick in picks]
+
+        expected = [
+            ("characters/host", "scenes/noon"),
+            ("narrators/chorus", "scenes/dawn"),
+            ("characters/host", "scenes/dawn"),
+            ("narrators/chorus", "scenes/noon"),
+            ("characters/host", "scenes/dawn"),
+        ]
+        self.assertEqual(expected, names)
+
 
 class TurnsTest(unittest.TestCase):
     def test_an_entry_that_had_its_turn_waits(self):
-        theme = Theme(casebook.EVEN)
-        dawn, noon, dusk = theme.references_outside("characters")
+        theme = Theme(witness_statements.OPTIONS)
+        one_line, three_lines, nine_lines, no_lines = theme.perspectives
         turns = Turns()
 
-        turns.take(dawn)
+        turns.take(one_line)
 
-        self.assertEqual([noon, dusk], turns.next_up([dawn, noon, dusk]))
+        expected = [three_lines, nine_lines, no_lines]
+        self.assertEqual(expected, turns.next_up(theme.perspectives))
 
     def test_once_every_entry_had_a_turn_the_earlier_half_is_next_up(self):
-        theme = Theme(casebook.EVEN)
-        dawn, noon, dusk = theme.references_outside("characters")
+        theme = Theme(witness_statements.OPTIONS)
+        one_line, three_lines, nine_lines, no_lines = theme.perspectives
         turns = Turns()
 
-        turns.take(dawn)
-        turns.take(noon)
-        turns.take(dusk)
+        turns.take(one_line)
+        turns.take(three_lines)
+        turns.take(nine_lines)
+        turns.take(no_lines)
 
-        self.assertEqual([dawn, noon], turns.next_up([dawn, noon, dusk]))
+        expected = [one_line, three_lines]
+        self.assertEqual(expected, turns.next_up(theme.perspectives))
 
     def test_an_entry_taken_again_counts_its_latest_turn(self):
-        theme = Theme(casebook.EVEN)
-        dawn, noon, dusk = theme.references_outside("characters")
+        theme = Theme(witness_statements.OPTIONS)
+        one_line, three_lines, nine_lines, no_lines = theme.perspectives
         turns = Turns()
 
-        turns.take(dawn)
-        turns.take(noon)
-        turns.take(dusk)
-        turns.take(dawn)
+        turns.take(one_line)
+        turns.take(three_lines)
+        turns.take(nine_lines)
+        turns.take(no_lines)
+        turns.take(one_line)
 
-        self.assertEqual([noon, dusk], turns.next_up([dawn, noon, dusk]))
+        expected = [three_lines, nine_lines]
+        self.assertEqual(expected, turns.next_up(theme.perspectives))
 
     def test_an_entry_weighing_0_never_holds_up_the_rest(self):
         theme = Theme(casebook.MOSTLY_WEIGHTLESS)

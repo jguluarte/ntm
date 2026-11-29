@@ -61,13 +61,17 @@ and as you know it. Propose kinds, each with an `about` saying what an entry is
 and how a message uses one, and the keys its entries share. The user keeps,
 renames or drops them.
 
+Most worlds have moments: single things that happened, once. Propose a moments
+kind, drawn as a reference, with one entry per moment.
+
 Choose keys that hold enough to write from many times, a different way each
 time:
 
-| Entry     | What its keys hold                                                          |
-| --------- | --------------------------------------------------------------------------- |
-| A speaker | How they sound, and at least 5 lines or riffs                               |
-| Any other | What it is, how it plays out in the world, and how to turn it toward a task |
+| Entry     | What its keys hold                                                                                |
+| --------- | ------------------------------------------------------------------------------------------------- |
+| A speaker | How they sound, and at least 5 lines or riffs                                                     |
+| A moment  | What happened, its callback (a line that nods to it), and `sincere: true` if it's played straight |
+| Any other | What it is, how it plays out in the world, and how to turn it toward a task                       |
 
 Write each entry file, a pool for each kind in the options file, with its
 `roles`, and the root's `files`.

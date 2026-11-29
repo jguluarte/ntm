@@ -1,0 +1,30 @@
+speaker_rate: 0.5
+
+pools:
+  characters:
+    roles: [speaker]
+    entries:
+      detective:
+      inspector:
+      housekeeper:
+      doctor:
+
+  scenes:
+    roles: [perspective, reference]
+    entries:
+      stakeout:
+      drawing_room:
+      fog:
+      train:
+
+  clues:
+    roles: [reference]
+    entries:
+      footprint:
+      letter:
+      pipe:
+      ticket:
+      umbrella:
+      cufflink:
+      telegram:
+      key:

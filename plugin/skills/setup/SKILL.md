@@ -230,7 +230,9 @@ What each job runs, in order, for Create the jobs.
 6. `/ntm:refresh-picks`
 7. Send the week's message as the core rules' Sending a message in the user's
    style says. Its facts are what the `weekly` rule in `%Message-rules` asks
-   for, from steps 2 and 4, as counts and the few tasks worth naming.
+   for, from steps 2 and 4, as counts and the few tasks worth naming. When step
+   6 returned a `Thin theme:` line, one more fact: their theme is running thin,
+   and asking in chat to grow it gives it more to draw on.
 
 ###### Reminders
 
@@ -299,8 +301,10 @@ template, without asking, under its default name: its `%` name in words, such as
 Paused dates. Say in a line where each one lives. Write the settings into
 `%Settings` with the real names, leaving out Planning and Databases when they
 skipped task management, Shopping when they skipped price watch, and the rows of
-labels you didn't create. Keep the jobs and their model for Create the jobs,
-after the self-test.
+labels you didn't create. With task management, write Messages a week, in the
+Themes part, from the reminders they confirmed, each on each day it runs, plus
+the weekly message. Keep the jobs and their model for Create the jobs, after the
+self-test.
 
 ### Create a theme
 

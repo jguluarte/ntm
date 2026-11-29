@@ -113,15 +113,29 @@ class Theme:
         self._other_perspectives = self._read_options(PERSPECTIVE_ROLE)
         self._references = self._read_options(REFERENCE_ROLE)
 
-    def perspective_lottery(self):
+    @property
+    def perspectives(self):
+        return self._speakers + self._other_perspectives
+
+    @property
+    def references(self):
+        return list(self._references)
+
+    def perspective_lottery(self, resting=frozenset()):
+        speakers = self._awake(self._speakers, resting)
+        others = self._awake(self._other_perspectives, resting)
+
+        if not self._any_weight(speakers + others):
+            speakers, others = self._speakers, self._other_perspectives
+
         speaker_rate = self.speaker_rate
         draw_weights = {
-            **self._scaled_to(speaker_rate, self._speakers),
-            **self._scaled_to(1 - speaker_rate, self._other_perspectives),
+            **self._scaled_to(speaker_rate, speakers),
+            **self._scaled_to(1 - speaker_rate, others),
         }
         return self._lottery_of(draw_weights)
 
-    def reference_lottery_outside(self, kind):
+    def reference_lottery_outside(self, kind, resting=frozenset()):
         references = [
             option for option in self._references if option.kind != kind
         ]
@@ -129,14 +143,16 @@ class Theme:
         if not references:
             raise MissingReference(kind)
 
-        draw_weights = {option: option.draw_weight for option in references}
+        awake = self._awake(references, resting)
+        candidates = awake if self._any_weight(awake) else references
+        draw_weights = {option: option.draw_weight for option in candidates}
         return self._lottery_of(draw_weights)
 
-    def draw_perspective(self):
-        return self.perspective_lottery().draw()
+    def draw_perspective(self, resting=frozenset()):
+        return self.perspective_lottery(resting).draw()
 
-    def draw_reference_outside(self, kind):
-        return self.reference_lottery_outside(kind).draw()
+    def draw_reference_outside(self, kind, resting=frozenset()):
+        return self.reference_lottery_outside(kind, resting).draw()
 
     def entries_from(self, file_name):
         names = []
@@ -218,6 +234,14 @@ class Theme:
             raise MissingWeight()
 
         return Lottery(draw_weights, self._seeds.random())
+
+    @staticmethod
+    def _awake(options, resting):
+        return [option for option in options if option.name not in resting]
+
+    @staticmethod
+    def _any_weight(options):
+        return any(option.draw_weight for option in options)
 
     @staticmethod
     def _scaled_to(share, options):

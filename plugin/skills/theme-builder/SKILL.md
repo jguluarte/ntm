@@ -35,6 +35,11 @@ A theme's root is a YAML database with a `theme` part. One that All themes, in
 `%Settings`, doesn't list is unfinished: offer to pick it up where its files
 leave off.
 
+When they ask to grow a theme they have, or for more variety in one, skip the
+introduction, and grow it as the theme guide's Growing a theme says, then go on
+from step 3. Steps 5 and 6 are for a new theme: for one already switched on, end
+after step 4, so its next picks draw on what it gained.
+
 ## Building the theme
 
 ### 1. Introduce the theme
@@ -64,8 +69,8 @@ your user from your memories about them.
 ### 2. Build it with them
 
 Build the theme with them one stage at a time, as the theme guide,
-`${CLAUDE_PLUGIN_ROOT}/skills/theme-builder/references/theme.md`, says: the
-world, the levels, the kinds and the entries.
+`${CLAUDE_PLUGIN_ROOT}/skills/theme-builder/references/theme.md`, says: its
+size, the world, the levels, the kinds and the entries.
 
 Save each stage's part in the theme's files, beside their other databases, as it
 finishes, so a later chat picks it up. When another theme has the name they
@@ -93,6 +98,19 @@ It writes the numbers into the options file and prints one line,
 wrote it, as the `yaml` block of `%Theme-options`. On a failure, tell the user
 in a line that the theme's numbers weren't worked out, with its failure line,
 and go on.
+
+Then run the variety check on the saved file, with Messages a week from
+`%Settings`:
+
+```
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/style/scripts/picker/variety.py check \
+    --options <the options file> --messages-a-week <messages a week>
+```
+
+It prints one line, starting `ok:` or `thin:`, with how many perspectives and
+references the theme draws from and how many it needs. When it's `thin:` and
+they want to keep going, go back to the entries. Tell the user the line in plain
+words either way.
 
 ### 4. Draw its first picks
 

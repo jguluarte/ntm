@@ -62,10 +62,26 @@ It prints the picks as a YAML list, in the order drawn:
 Save what the draw printed as the `yaml` block of this theme's `%Theme-picks`,
 replacing the list there, or creating `%Theme-picks` when there is none.
 
+### 4. Check the theme's variety
+
+With Messages a week from the Themes part of `%Settings`, run:
+
+```
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/style/scripts/picker/variety.py check \
+    --options <the file> --messages-a-week <messages a week>
+```
+
+It prints one line, starting `ok:` or `thin:`. When Messages a week is empty,
+skip this step. Its failure doesn't fail the refresh: the picks are saved.
+
 ## Result
 
-For a job, return `Refreshed <Theme>-picks.yaml: 25 picks`. For the weekly setup
-job, the lines of `ntm:recalculate-theme-scores` come first.
+For a job, return `Refreshed <Theme>-picks.yaml: 25 picks`, and on a `thin:`
+line, `Thin theme: <Theme>: <the rest of the line>`. For the weekly setup job,
+the lines of `ntm:recalculate-theme-scores` come first.
+
+In chat, on a `thin:` line, tell the user in plain words how many the theme
+draws from and needs, and offer to grow it with `ntm:theme-builder`.
 
 Any output from the draw other than the picks, or a Refresh step you can't do,
 means it failed: save no picks, and end with the `Picker FAILED:` line it

@@ -18,6 +18,26 @@ class PerspectiveTest(unittest.TestCase):
         self.assertAlmostEqual(0.6, chance_by_name["scenes/stakeout"])
 
 
+class RestingPerspectiveTest(unittest.TestCase):
+    def test_a_resting_perspective_sits_out(self):
+        theme = Theme(baker_street.OPTIONS)
+        resting = frozenset({"characters/detective"})
+        lottery = theme.perspective_lottery(resting)
+        names = [option.name for option in lottery.chance_by_candidate]
+
+        expected = ["scenes/stakeout"]
+        self.assertEqual(expected, names)
+
+    def test_every_perspective_resting_draws_from_them_all(self):
+        theme = Theme(baker_street.OPTIONS)
+        resting = frozenset({"characters/detective", "scenes/stakeout"})
+        lottery = theme.perspective_lottery(resting)
+        names = [option.name for option in lottery.chance_by_candidate]
+
+        expected = ["characters/detective", "scenes/stakeout"]
+        self.assertEqual(expected, names)
+
+
 class ReferenceTest(unittest.TestCase):
     def test_a_reference_comes_from_outside_the_perspectives_pool(self):
         theme = Theme(baker_street.OPTIONS)
@@ -33,6 +53,24 @@ class ReferenceTest(unittest.TestCase):
         names = [option.name for option in lottery.chance_by_candidate]
 
         expected = ["shared_lines/any_time", "scenes/stakeout"]
+        self.assertEqual(expected, names)
+
+    def test_a_resting_reference_is_drawn_when_it_is_the_only_one(self):
+        theme = Theme(baker_street.OPTIONS)
+        resting = frozenset({"shared_lines/any_time"})
+        lottery = theme.reference_lottery_outside("scenes", resting)
+        names = [option.name for option in lottery.chance_by_candidate]
+
+        expected = ["shared_lines/any_time"]
+        self.assertEqual(expected, names)
+
+    def test_a_resting_reference_sits_out_when_others_can_be_drawn(self):
+        theme = Theme(baker_street.OPTIONS)
+        resting = frozenset({"shared_lines/any_time"})
+        lottery = theme.reference_lottery_outside("characters", resting)
+        names = [option.name for option in lottery.chance_by_candidate]
+
+        expected = ["scenes/stakeout"]
         self.assertEqual(expected, names)
 
     def test_a_theme_of_only_speakers_fails_with_missing_reference(self):

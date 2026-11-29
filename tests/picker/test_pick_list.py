@@ -20,10 +20,10 @@ class PickListTextTest(unittest.TestCase):
             "  reference: scenes/stakeout",
             "- perspective: scenes/stakeout",
             "  reference: shared_lines/any_time",
-            "- perspective: scenes/stakeout",
-            "  reference: shared_lines/any_time",
             "- perspective: characters/detective",
             "  reference: scenes/stakeout",
+            "- perspective: scenes/stakeout",
+            "  reference: shared_lines/any_time",
         ]
         self.assertEqual(expected, rows)
 

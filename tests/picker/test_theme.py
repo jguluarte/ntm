@@ -19,7 +19,7 @@ class PerspectiveTest(unittest.TestCase):
 
     def test_only_the_perspectives_handed_over_are_drawn(self):
         theme = Theme(baker_street.OPTIONS)
-        detective, stakeout = theme.perspectives
+        _, stakeout = theme.perspectives
         lottery = theme.perspective_lottery([stakeout])
 
         self.assertEqual({stakeout: 1.0}, lottery.chance_by_candidate)

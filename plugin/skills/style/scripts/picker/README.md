@@ -12,10 +12,8 @@ python3 recalculate.py adjust --options <file> --history <file> --since <date>
 ```
 
 `draw` prints that many picks as a YAML list, in the order drawn, each item a
-`perspective:` and a `reference:`. The same `--seed` draws the same picks. Each
-entry, in either role, waits until every other one that could take its place has
-had a turn; when all have, the half whose turns came earliest are next up. No
-pair comes back while the perspective has another reference to draw.
+`perspective:` and a `reference:`, and no entry or pair repeats while another
+can take its place. The same `--seed` draws the same picks.
 
 `start` gives a new theme its first weights and speaker rate. `adjust` moves the
 scores of each message's picks by its `verdict` and `feedback`, for the

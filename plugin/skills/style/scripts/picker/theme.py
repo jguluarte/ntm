@@ -129,10 +129,11 @@ class Theme:
 
     def perspective_lottery(self, perspectives):
         speakers = [
-            option for option in perspectives if option in self._speakers
+            option for option in self._speakers if option in perspectives
         ]
         others = [
-            option for option in perspectives if option not in self._speakers
+            option for option in self._other_perspectives
+            if option in perspectives
         ]
         speaker_rate = self.speaker_rate
         draw_weights = {

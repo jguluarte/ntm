@@ -49,8 +49,8 @@ python3 ${CLAUDE_PLUGIN_ROOT}/skills/style/scripts/picker/pick_list.py draw \
 ```
 
 No entry comes back until the others that could take its place have had a turn,
-and no pair repeats while another can be drawn. It prints the picks as a YAML
-list, in the order drawn:
+and no pair repeats while the perspective has another reference to draw. It
+prints the picks as a YAML list, in the order drawn:
 
 ```
 - perspective: scenes/stakeout

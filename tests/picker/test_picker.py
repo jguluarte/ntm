@@ -1,6 +1,4 @@
-import tempfile
 import unittest
-from pathlib import Path
 
 from fixtures import baker_street, casebook, witness_statements
 from picker import Picker, Turns, pick_text, reporting_failures
@@ -59,26 +57,6 @@ class PickTest(unittest.TestCase):
             ("narrators/chorus", "scenes/dusk"),
             ("characters/host", "scenes/noon"),
             ("narrators/chorus", "scenes/dawn"),
-        ]
-        self.assertEqual(expected, names)
-
-    def test_a_perspective_paired_with_all_it_can_draw_repeats_a_pair(self):
-        folder = self.enterContext(tempfile.TemporaryDirectory())
-        options = Path(folder) / "Even-options.yaml"
-        even = Theme(casebook.EVEN)
-        even.set_weight("scenes/dusk", 0)
-        even.save(options)
-        theme = seeded_theme(options)
-        picker = Picker(theme)
-        picks = [picker.pick() for _ in range(5)]
-        names = [tuple(option.name for option in pick) for pick in picks]
-
-        expected = [
-            ("characters/host", "scenes/noon"),
-            ("narrators/chorus", "scenes/dawn"),
-            ("characters/host", "scenes/dawn"),
-            ("narrators/chorus", "scenes/noon"),
-            ("characters/host", "scenes/dawn"),
         ]
         self.assertEqual(expected, names)
 

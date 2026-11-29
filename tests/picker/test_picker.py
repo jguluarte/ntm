@@ -1,7 +1,7 @@
 import unittest
 
 from fixtures import baker_street, casebook, repertory
-from picker import Picker, pick_text, reporting_failures
+from picker import Picker, Resting, pick_text, reporting_failures
 from theme import Theme
 
 SEED = 3
@@ -34,28 +34,74 @@ class PickTest(unittest.TestCase):
 
 
 class RestingTest(unittest.TestCase):
-    PERSPECTIVES_RESTING = 4
-    REFERENCES_RESTING = 6
+    def test_an_entry_drawn_lately_rests(self):
+        theme = Theme(repertory.OPTIONS)
+        resting = Resting(["scenes/fog", "characters/doctor"])
 
-    def test_a_perspective_rests_for_half_the_perspectives(self):
+        names = resting.among(theme.perspectives)
+
+        self.assertEqual({"scenes/fog", "characters/doctor"}, names)
+
+    def test_an_entry_outside_the_candidates_is_left_out(self):
+        theme = Theme(repertory.OPTIONS)
+        resting = Resting(["clues/pipe", "scenes/fog"])
+
+        names = resting.among(theme.perspectives)
+
+        self.assertEqual({"scenes/fog"}, names)
+
+    def test_the_longest_rested_half_wakes_when_every_candidate_rests(self):
+        theme = Theme(repertory.OPTIONS)
+        scenes = ["stakeout", "drawing_room", "fog", "train"]
+        resting = Resting(f"scenes/{slug}" for slug in scenes)
+
+        names = resting.among(theme.references_outside("clues"))
+
+        self.assertEqual({"scenes/fog", "scenes/train"}, names)
+
+    def test_an_entry_drawn_again_rests_as_the_latest(self):
+        theme = Theme(repertory.OPTIONS)
+        scenes = ["stakeout", "drawing_room", "fog", "train", "stakeout"]
+        resting = Resting(f"scenes/{slug}" for slug in scenes)
+
+        names = resting.among(theme.references_outside("clues"))
+
+        self.assertEqual({"scenes/train", "scenes/stakeout"}, names)
+
+
+class NoRepeatTest(unittest.TestCase):
+    PERSPECTIVES = 8
+
+    def test_no_entry_comes_back_while_others_can_be_drawn(self):
         picker = Picker(seeded_theme(repertory.OPTIONS))
-        picks = [picker.pick() for _ in range(RUNS * 3)]
+        picks = [picker.pick() for _ in range(self.PERSPECTIVES // 2)]
+        names = [option.name for pick in picks for option in pick]
+
+        self.assertEqual(len(names), len(set(names)), names)
+
+    def test_a_forced_repeat_never_comes_straight_back(self):
+        picker = Picker(seeded_theme(repertory.OPTIONS))
+        picks = [picker.pick() for _ in range(RUNS * 5)]
         names = [perspective.name for perspective, _ in picks]
 
-        span = self.PERSPECTIVES_RESTING + 1
-        for start in range(len(names) - span + 1):
-            window = names[start:start + span]
-            self.assertEqual(span, len(set(window)), window)
+        for earlier, later in zip(names, names[1:]):
+            self.assertNotEqual(earlier, later)
 
-    def test_a_reference_rests_for_half_the_references(self):
-        picker = Picker(seeded_theme(repertory.OPTIONS))
-        picks = [picker.pick() for _ in range(RUNS * 3)]
-        names = [reference.name for _, reference in picks]
+    def test_entries_sent_lately_sit_out_the_first_picks(self):
+        sent_lately = [("characters/detective", "clues/pipe")]
+        picker = Picker(seeded_theme(repertory.OPTIONS), sent_lately)
+        picks = [picker.pick() for _ in range(3)]
+        names = {option.name for pick in picks for option in pick}
 
-        span = self.REFERENCES_RESTING + 1
-        for start in range(len(names) - span + 1):
-            window = names[start:start + span]
-            self.assertEqual(span, len(set(window)), window)
+        self.assertFalse(names & {"characters/detective", "clues/pipe"})
+
+    def test_a_pair_comes_back_only_when_every_pair_is_drawn(self):
+        picker = Picker(seeded_theme(casebook.EVEN))
+        every_pair = 2 * 3
+
+        picks = [picker.pick() for _ in range(every_pair)]
+
+        self.assertEqual(every_pair, len(set(picks)))
 
 
 class PickTextTest(unittest.TestCase):

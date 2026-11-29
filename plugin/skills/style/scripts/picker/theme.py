@@ -121,13 +121,19 @@ class Theme:
     def references(self):
         return list(self._references)
 
+    def references_outside(self, kind):
+        references = [
+            option for option in self._references if option.kind != kind
+        ]
+
+        if not references:
+            raise MissingReference(kind)
+
+        return references
+
     def perspective_lottery(self, resting=frozenset()):
         speakers = self._awake(self._speakers, resting)
         others = self._awake(self._other_perspectives, resting)
-
-        if not self._any_weight(speakers + others):
-            speakers, others = self._speakers, self._other_perspectives
-
         speaker_rate = self.speaker_rate
         draw_weights = {
             **self._scaled_to(speaker_rate, speakers),
@@ -136,16 +142,8 @@ class Theme:
         return self._lottery_of(draw_weights)
 
     def reference_lottery_outside(self, kind, resting=frozenset()):
-        references = [
-            option for option in self._references if option.kind != kind
-        ]
-
-        if not references:
-            raise MissingReference(kind)
-
-        awake = self._awake(references, resting)
-        candidates = awake if self._any_weight(awake) else references
-        draw_weights = {option: option.draw_weight for option in candidates}
+        references = self._awake(self.references_outside(kind), resting)
+        draw_weights = {option: option.draw_weight for option in references}
         return self._lottery_of(draw_weights)
 
     def draw_perspective(self, resting=frozenset()):
@@ -238,10 +236,6 @@ class Theme:
     @staticmethod
     def _awake(options, resting):
         return [option for option in options if option.name not in resting]
-
-    @staticmethod
-    def _any_weight(options):
-        return any(option.draw_weight for option in options)
 
     @staticmethod
     def _scaled_to(share, options):

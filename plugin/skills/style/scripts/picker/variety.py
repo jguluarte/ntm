@@ -18,10 +18,11 @@ class Variety:
     squared shares: the count of equally likely entries that would repeat
     as often. Weights, scores and the speaker rate all move it.
 
-    Each message a week draws one perspective and one reference. With fewer
-    than twice as many effective entries as messages a week in a role, the
-    picker can't rest an entry for a week, so it comes back within days.
-    Four times as many brings each back about once a month.
+    Each message a week draws one perspective and one reference, and the
+    picker rests an entry until every other one has had a turn. With fewer
+    than twice as many effective entries as messages a week in a role, an
+    entry is back within a fortnight, and sooner as scores narrow the
+    draws. Four times as many brings each back about once a month.
     """
 
     perspectives: float

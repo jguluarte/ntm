@@ -41,12 +41,27 @@ file is already in the working folder. Otherwise, write the text of its `yaml`
 block to a file named for its database, such as `Casebook-options.yaml`, in this
 session's working folder, exactly as read, never from memory.
 
-### 2. Draw the week's picks
+### 2. Hand over the message history
+
+Write the text of the `jsonl` block of this theme's `%Message-history` to a file
+named for its database, such as `Casebook-message-history.jsonl`, in the same
+folder, exactly as read. The draw rests what the user saw in the last week, so
+the new picks don't bring it straight back. With no history, leave `--history`
+and `--since` out of the draw.
+
+### 3. Draw the week's picks
+
+With `--since` the date seven days before today:
 
 ```
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/style/scripts/picker/pick_list.py draw \
-    --options <the file> --count 25
+    --options <the file> --count 25 \
+    --history <the history file> --since <date>
 ```
+
+No entry comes back in the list until every other one that could take its place
+has had a turn, and no two entries are paired twice while another pairing is
+left.
 
 It prints the picks as a YAML list, in the order drawn:
 
@@ -57,12 +72,12 @@ It prints the picks as a YAML list, in the order drawn:
   reference: shared_lines/any_time
 ```
 
-### 3. Save
+### 4. Save
 
 Save what the draw printed as the `yaml` block of this theme's `%Theme-picks`,
 replacing the list there, or creating `%Theme-picks` when there is none.
 
-### 4. Check the theme's variety
+### 5. Check the theme's variety
 
 With Messages a week from the Themes part of `%Settings`, run:
 

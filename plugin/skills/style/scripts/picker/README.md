@@ -7,15 +7,19 @@ Python 3 with PyYAML and jsonschema.
 
 ```
 python3 pick_list.py draw --options <file> --count <number> [--seed <number>]
+    [--history <file> --since <date>]
 python3 recalculate.py start --options <file> <entry file>...
 python3 recalculate.py adjust --options <file> --history <file> --since <date>
 python3 variety.py check --options <file> --messages-a-week <number>
 ```
 
 `draw` prints that many picks as a YAML list, in the order drawn, each item a
-`perspective:` and a `reference:`. The same `--seed` draws the same picks. Each
-entry drawn for a role rests for as many draws of that role as half the entries
-it has, unless nothing else can be drawn.
+`perspective:` and a `reference:`. The same `--seed` draws the same picks. An
+entry that was drawn rests, whichever role it was drawn for, until every other
+entry that could take its place has had a turn. When all of them rest, the half
+that has rested longest wakes. With `--history`, a theme's message history as
+JSON lines, the entries of messages sent on or after `--since` rest from the
+first pick.
 
 `start` gives a new theme its first weights and speaker rate. `adjust` moves the
 scores of each message's picks by its `verdict` and `feedback`, for the

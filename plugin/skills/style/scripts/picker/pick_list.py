@@ -1,6 +1,8 @@
 import argparse
 import sys
+from datetime import date
 
+from message_history import MessageHistory
 from picker import Picker, pick_text, reporting_failures
 from theme import Theme
 
@@ -12,7 +14,13 @@ def parser():
     subcommand.add_argument("--options", required=True)
     subcommand.add_argument("--count", type=int, required=True)
     subcommand.add_argument("--seed", type=int)
+    subcommand.add_argument("--history")
+    subcommand.add_argument("--since", type=date.fromisoformat)
     return command_line
+
+
+def picks_of(messages):
+    return [message.picks for message in messages if len(message.picks) == 2]
 
 
 def pick_list_text(picks):
@@ -28,7 +36,9 @@ if __name__ == "__main__":
     with reporting_failures():
         flags = parser().parse_args(sys.argv[1:])
         theme = Theme(flags.options, flags.seed)
-        picker = Picker(theme)
+        history = MessageHistory(flags.history) if flags.history else None
+        sent_lately = history.sent_since(flags.since) if history else []
+        picker = Picker(theme, picks_of(sent_lately))
 
         picks = [picker.pick() for _ in range(flags.count)]
         print(pick_list_text(picks))

@@ -22,13 +22,13 @@ part of `%Settings`. When it's empty, count it from their jobs, each reminder on
 each day it runs plus the weekly message, such as 22 for three reminders every
 day; save it there.
 
-Each message draws one perspective and one reference, and the picker rests each
-for a while after it's drawn. Aim for 4 of each for every message a week, which
-brings an entry back about once a month: 88 of each for 22 messages a week.
-Fewer than 2 of each is thin: the picker can't rest an entry for a week, so it
-comes back within days. A scene can count as both. The variety check, in the
-skill's step 3, counts them as the picker draws them, weights and scores
-included.
+Each message draws one perspective and one reference, and the picker rests an
+entry until every other one has had a turn. Aim for 4 of each for every message
+a week, which brings an entry back about once a month: 88 of each for 22
+messages a week. Fewer than 2 of each is thin: entries come back within a
+fortnight, and sooner as the theme learns what works. A scene can count as both.
+The variety check, in the skill's step 3, counts them as the picker draws them,
+weights and scores included.
 
 Each speaker carries at least 6 lines or riffs, since a speaker comes back more
 often than any other entry.

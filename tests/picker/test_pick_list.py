@@ -1,7 +1,10 @@
 import unittest
 
-from fixtures import baker_street
-from pick_list import parser, pick_list_text
+from datetime import date
+
+from fixtures import baker_street, scotland_yard
+from message_history import MessageHistory
+from pick_list import parser, pick_list_text, picks_of
 from picker import Picker, reporting_failures
 from test_picker import seeded_theme
 
@@ -18,14 +21,22 @@ class PickListTextTest(unittest.TestCase):
         expected = [
             "- perspective: characters/detective",
             "  reference: scenes/stakeout",
+            "- perspective: characters/detective",
+            "  reference: shared_lines/any_time",
             "- perspective: scenes/stakeout",
             "  reference: shared_lines/any_time",
             "- perspective: characters/detective",
             "  reference: scenes/stakeout",
-            "- perspective: scenes/stakeout",
-            "  reference: shared_lines/any_time",
         ]
         self.assertEqual(expected, rows)
+
+
+class PicksOfTest(unittest.TestCase):
+    def test_each_message_sent_lately_gives_its_pick(self):
+        history = MessageHistory(scotland_yard.MESSAGE_HISTORY)
+        messages = history.sent_since(date(2026, 11, 13))
+
+        self.assertEqual([("cast/chief", "scenes/fog")], picks_of(messages))
 
 
 class ReportingFailuresTest(unittest.TestCase):

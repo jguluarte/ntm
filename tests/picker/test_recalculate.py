@@ -4,8 +4,9 @@ from datetime import date, datetime
 from pathlib import Path
 
 from fixtures import baker_street, casebook, scotland_yard, witness_statements
+from message_history import Message, MessageHistory
 from recalculate import (
-    Message, MessageHistory, Recalculation, parser, reporting_failures,
+    Recalculation, parser, reporting_failures,
 )
 from theme import EntryFile, Theme, UnknownEntryFile
 

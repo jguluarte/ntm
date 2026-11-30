@@ -74,6 +74,8 @@ time:
 | A moment  | What happened, and its callback (a line that nods to it)                    |
 | Any other | What it is, how it plays out in the world, and how to turn it toward a task |
 
+Write `playful: false` on an entry only when the user asked for no jokes on it.
+
 Write each entry file, a pool for each kind in the options file, with its
 `roles`, and the root's `files`.
 

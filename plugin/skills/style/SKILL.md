@@ -77,11 +77,12 @@ Call each only from the facts you were handed, and once: skip one a
 ### 3. Write
 
 Start the `ntm:writer` agent, and hand it the levels, the reminder, such as
-`morning`, `weekly` or `self-test`, the theme's name, the perspective and the
-reference, each as `<kind>/<slug>`, and the facts, as below. Hand it too the
-maximum length `ntm-user:notify` gives for a title and for a message: read
-`ntm-user:notify` for it, without sending anything. The writer reads the theme
-itself. It returns 5 versions, each with a title and a message.
+`morning`, `weekly` or `self-test`, the theme's name, Playful from `%Settings`,
+the perspective and the reference, each as `<kind>/<slug>`, and the facts, as
+below. Hand it too the maximum length `ntm-user:notify` gives for a title and
+for a message: read `ntm-user:notify` for it, without sending anything. The
+writer reads the theme itself. It returns 5 versions, each with a title and a
+message.
 
 For a reminder, the writer gets less than the sender gathered: what the rule
 asks of the message; each task by its title and whether it's done; and, for the

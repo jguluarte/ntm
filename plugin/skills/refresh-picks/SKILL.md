@@ -85,7 +85,8 @@ thin: 30 perspectives and 41 references; the floor is 44 of each and the aim 88
 A theme under the floor is thin: its reminders repeat within a fortnight.
 Whatever this step prints, the picks stay saved. For the weekly setup job, a
 thin theme is one more fact for the week's message: it has too few entries for
-the messages they get, so its reminders repeat.
+the messages they get, so its reminders repeat, and `/ntm:theme-builder` can
+grow it.
 
 ## Result
 

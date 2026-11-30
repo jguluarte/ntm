@@ -82,9 +82,18 @@ Write each entry file, a pool for each kind in the options file, with its
 
 ## The entries
 
-Ask the user how involved they would like to be with their theme's content. When
-they want less of a part in it, offer entries a few at a time, for a yes or no
-on each.
+When Theme entries, in the Themes part of `%Settings`, is empty, ask the user
+how involved they want to be with their theme's entries, and save their answer
+there:
+
+| Theme entries   | How an entry gets its yes                                 |
+| --------------- | --------------------------------------------------------- |
+| With me         | You and the user write it together                        |
+| A few at a time | You offer a few at a time, and they say yes or no to each |
+| Surprise me     | One yes up front, and the agent does the rest             |
+
+When they choose Surprise me, ask for its yes in words a simple yes answers:
+you'll write entries true to their world and keep them all a surprise.
 
 A theme is sized to the user's Messages a week, in the Themes part of
 `%Settings`:
@@ -96,14 +105,26 @@ A theme is sized to the user's Messages a week, in the Themes part of
 
 Setup's default is 16 messages a week, so the minimum is 32 perspectives and 32
 references, and the aim is 64 of each. At the aim, an entry comes back about
-once a month. Write them with the user.
+once a month.
+
+Research their world broadly before you write: its whole cast, its places, its
+arcs and its moments. Search the web when you can. Write from across all of it.
 
 A pick goes to whichever message comes next, a morning with nothing done or an
 evening after a win. Write each entry so any message can use it. Each entry
 stands alone: the writer never sees earlier messages, so a story can't continue
 from one message to the next.
 
-Every quote or line comes from the user: they say it, or confirm that one you
-offer is true to their world.
+Every line an entry quotes is one their world really has: one the user gives,
+one you know, or one research found.
 
 Add each entry to its entry file and to its kind's pool in the options file.
+
+## Growing a theme
+
+To grow one of their themes, check its size as steps 1 and 4 of
+`ntm:refresh-picks` say, and read the entries it has so you know what's there.
+Then write entries as The entries says, from across their world rather than
+variations of what it has, until its perspectives and its references both reach
+the aim the check printed, or the user says stop. Keep every entry it already
+has.

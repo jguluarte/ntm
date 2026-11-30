@@ -8,7 +8,6 @@ from pathlib import Path
 
 from theme import PERSPECTIVE_ROLE, SPEAKER_ROLE, EntryFile, Theme
 
-LINES_AT_HALF_WEIGHT = 3
 LEAST_SPEAKER_RATE = 0.6
 SCORE_CHANGE_BY_VERDICT = {"acted": 0.1, "ignored": -0.1}
 SCORE_CHANGE_BY_FEEDBACK = {"keep": 0.25, "stale": -0.5}
@@ -65,10 +64,13 @@ class Recalculation:
 
     @staticmethod
     def _weight_for(line_count):
-        if not line_count:
-            return 1.0
+        # A bare entry counts as this many lines, so it weighs half, not 0.
+        lines_an_entry_is_worth = 3
+        # Each line adds less, so a long entry never crowds out the rest.
+        lines_at_half_weight = 3
 
-        return round(line_count / (line_count + LINES_AT_HALF_WEIGHT), 2)
+        lines = line_count + lines_an_entry_is_worth
+        return round(lines / (lines + lines_at_half_weight), 2)
 
     @staticmethod
     def _speaker_rate_for(speakers, other_perspectives):

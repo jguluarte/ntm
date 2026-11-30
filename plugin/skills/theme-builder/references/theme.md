@@ -87,9 +87,16 @@ they want less of a part in it, offer entries a few at a time, for a yes or no
 on each.
 
 A theme is sized to the user's Messages a week, in the Themes part of
-`%Settings`. For each of those messages, write at least 2 perspectives and 2
-references with them, and aim for 4 of each, so an entry comes back about once a
-month.
+`%Settings`:
+
+|         | Perspectives        | References          |
+| ------- | ------------------- | ------------------- |
+| Minimum | 2 × Messages a week | 2 × Messages a week |
+| Aim     | 4 × Messages a week | 4 × Messages a week |
+
+Setup's default is 16 messages a week, so the minimum is 32 perspectives and 32
+references, and the aim is 64 of each. At the aim, an entry comes back about
+once a month. Write them with the user.
 
 A pick goes to whichever message comes next, a morning with nothing done or an
 evening after a win. Write each entry so any message can use it. Each entry

@@ -16,8 +16,9 @@ keep changing. Tell them when their world is thin.
 
 ## The world
 
-Their world, where they sit in it, and who talks to them. Then what makes them
-open a reminder: a joke, a jab, a running bit. Several can combine.
+Their world, where they sit in it, and who talks to them. Then the kinds of
+messages they want to see: a joke, a jab, a roast, a running bit, a cheer, a
+line with no joke in it. Several can combine.
 
 Ask how their day maps onto the world, if it does at all: the weekly plan, and
 the morning, afternoon and evening reminders. The intro's example is one way;
@@ -25,8 +26,8 @@ it's theirs to decide. Ask too whether there is anything they don't want in it.
 
 Agree the theme's name with them, since it names each of the theme's files, and
 write it as the root's `theme`. Write the rest in its `world`: the world and
-where they sit in it, what hooks them, how their day maps onto it, what stays
-out, and who tells the story when no one in particular speaks.
+where they sit in it, the kinds of messages they want, how their day maps onto
+it, what stays out, and who tells the story when no one in particular speaks.
 
 Write any of the world's words a writer would otherwise get wrong in the
 terminology file.
@@ -61,12 +62,16 @@ and as you know it. Propose kinds, each with an `about` saying what an entry is
 and how a message uses one, and the keys its entries share. The user keeps,
 renames or drops them.
 
+Most worlds have moments: single things that happened, once. Propose a moments
+kind, drawn as a reference, with one entry per moment.
+
 Choose keys that hold enough to write from many times, a different way each
 time:
 
 | Entry     | What its keys hold                                                          |
 | --------- | --------------------------------------------------------------------------- |
 | A speaker | How they sound, and at least 5 lines or riffs                               |
+| A moment  | What happened, and its callback (a line that nods to it)                    |
 | Any other | What it is, how it plays out in the world, and how to turn it toward a task |
 
 Write each entry file, a pool for each kind in the options file, with its

@@ -4,11 +4,13 @@ user-invocable: false
 description: >-
     Keeps your reminders changing week to week. It chooses, from your theme, who
     or what tells each one and what it draws on, and chooses again when those
-    run out or you build a new theme. Your weekly setup runs it for you. It
-    draws 25 picks from a theme's `%Theme-options` into `%Theme-picks`, which
-    each message takes its pick from; for the weekly setup job, it first runs
-    ntm:recalculate-theme-scores. Also run by ntm:style when the picks run out,
-    and by ntm:theme-builder for the theme it built.
+    run out or you build a new theme. It also checks your theme's size: when it
+    has too few entries for the messages you get, your weekly message says so.
+    Your weekly setup runs it for you. It draws 25 picks from a theme's
+    `%Theme-options` into `%Theme-picks`, which each message takes its pick
+    from; for the weekly setup job, it first runs ntm:recalculate-theme-scores.
+    Also run by ntm:style when the picks run out, and by ntm:theme-builder for
+    the theme it built.
 ---
 
 # ntm:refresh-picks
@@ -48,13 +50,15 @@ python3 ${CLAUDE_PLUGIN_ROOT}/skills/style/scripts/picker/pick_list.py draw \
     --options <the file> --count 25
 ```
 
-It prints the picks as a YAML list, in the order drawn:
+No entry comes back until the others that could take its place have had a turn,
+and no pair repeats while the perspective has another reference to draw. It
+prints the picks as a YAML list, in the order drawn:
 
 ```
-- perspective: characters/detective
-  reference: scenes/stakeout
 - perspective: scenes/stakeout
   reference: shared_lines/any_time
+- perspective: characters/detective
+  reference: scenes/stakeout
 ```
 
 ### 3. Save
@@ -62,12 +66,37 @@ It prints the picks as a YAML list, in the order drawn:
 Save what the draw printed as the `yaml` block of this theme's `%Theme-picks`,
 replacing the list there, or creating `%Theme-picks` when there is none.
 
+### 4. Check the theme's size
+
+The theme's size is how many entries it can draw as perspectives and as
+references. Check it against Messages a week, in the Themes part of `%Settings`:
+
+```
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/style/scripts/picker/theme_size.py \
+    --options <the file> --messages-a-week <messages a week>
+```
+
+It prints one line, such as:
+
+```
+thin: 30 perspectives and 41 references; the floor is 44 of each and the aim 88
+```
+
+A theme under the floor is thin: its reminders repeat within a fortnight.
+Whatever this step prints, the picks stay saved. For the weekly setup job, a
+thin theme is one more fact for the week's message: it has too few entries for
+the messages they get, so its reminders repeat, and `/ntm:theme-builder` can
+grow it.
+
 ## Result
 
-For a job, return `Refreshed <Theme>-picks.yaml: 25 picks`. For the weekly setup
-job, the lines of `ntm:recalculate-theme-scores` come first.
+For a job, return `Refreshed <Theme>-picks.yaml: 25 picks`, then
+`<Theme> size: ` and the line the size check printed. For the weekly setup job,
+the lines of `ntm:recalculate-theme-scores` come first. In chat, tell the user
+the theme's size in plain words, and when it's thin, that `/ntm:theme-builder`
+can grow it.
 
-Any output from the draw other than the picks, or a Refresh step you can't do,
-means it failed: save no picks, and end with the `Picker FAILED:` line it
-printed, or else `Refresh-picks FAILED: <why>`. In chat, tell the user the same
-in plain words.
+Any output from the draw other than the picks, or a step you can't do before the
+picks are saved, means it failed: save no picks, and end with the
+`Picker FAILED:` line it printed, or else `Refresh-picks FAILED: <why>`. In
+chat, tell the user the same in plain words.

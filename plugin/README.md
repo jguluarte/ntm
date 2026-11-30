@@ -41,9 +41,9 @@ brings your setup up to it on its own.
 ### `/ntm:theme-builder`
 
 Builds a theme with you from something you enjoy, like a show or a book. Setup
-runs it for your first theme; run it again any time you want another. Your
-themes take turns, a week each. If you stop partway, it picks up where you left
-off.
+runs it for your first theme; run it again any time you want another. It can
+also add to a theme you have, so its reminders repeat less. Your themes take
+turns, a week each. If you stop partway, it picks up where you left off.
 
 ## Task management
 
@@ -127,7 +127,9 @@ ready?"
 
 Keeps your reminders changing week to week. It chooses, from your theme, who or
 what tells each one and what it draws on, and chooses again when those run out
-or you build a new theme. Your weekly setup runs it for you.
+or you build a new theme. It also checks your theme's size: when it has too few
+entries for the messages you get, your weekly message says so. Your weekly setup
+runs it for you.
 
 ### `ntm:recalculate-theme-scores`
 

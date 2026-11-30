@@ -65,10 +65,19 @@ Claude's built-in browser
 ## Themes
 
 <!-- Each theme by its root's title, such as `Casebook.yaml`; the theme's name
-is that title without `.yaml`. Leave both empty: `ntm:theme-builder` fills them
-in when it switches a theme on. -->
+is that title without `.yaml`. Leave This week's theme and All themes empty:
+`ntm:theme-builder` fills them in when it switches a theme on. Messages a week
+is how many messages in their style their jobs send in a week: each reminder on
+each day it runs, plus the weekly message, such as 16. Leave Theme entries
+empty too: it is how involved the user wants to be with a theme's entries, With
+me, A few at a time or Surprise me, and `ntm:theme-builder` fills it in when it
+asks. Playful is yes or no, and starts as yes: whether a theme's entries are
+played for jokes, when an entry has no `playful` key of its own. -->
 
 - This week's theme:
+- Messages a week:
+- Theme entries:
+- Playful: yes
 
 ### All themes
 

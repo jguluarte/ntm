@@ -109,11 +109,15 @@ which is never an entry.
 Each entry is keyed by a slug, a short key such as `detective`, which the
 options file uses to name it. Within a theme, the entries of a kind share their
 keys, and their optional keys, when present, come in the same order. Key names
-are the theme's own, except `about`, `lines`, `riffs`, `line` and `bend`, which
-ntm reads. Prose sits in `>-` folded text.
+are the theme's own, except `about`, `lines`, `riffs`, `line`, `bend` and
+`playful`, which ntm reads. Prose sits in `>-` folded text.
 
 An entry may carry `lines` it quotes, and `riffs`. A riff is a `line` plus a
 `bend`, which says how to turn the line toward a task.
+
+An entry with `playful: false` isn't played for jokes, and one with
+`playful: true` is. An entry without `playful` follows Playful, in the Themes
+part of `%Settings`.
 
 A theme may set entries aside for one of its `finishing_tasks` levels, keyed by
 the level's name: a kind of that name, or an entry of that name within a kind.
@@ -174,7 +178,7 @@ pools:
     roles: [speaker]
     entries:
       detective:
-        weight: 0.57
+        weight: 0.7
         score: 0.2
 
   shared_lines:
@@ -182,7 +186,7 @@ pools:
     roles: [reference]
     entries:
       any_time:
-        weight: 0.25
+        weight: 0.57
         score: 0.0
 
   scenes:
@@ -190,18 +194,18 @@ pools:
     roles: [perspective, reference]
     entries:
       stakeout:
-        weight: 1.0
+        weight: 0.5
         score: 0.1
 ```
 
 The recalculation, a script, computes every number here. An entry without a
 `weight` weighs 1, and one without a `score` scores 0.
 
-| Field          | What it is                                                                           |
-| -------------- | ------------------------------------------------------------------------------------ |
-| `speaker_rate` | How often the perspective is a speaker, from 0 to 1; one for the theme               |
-| `weight`       | How likely the entry is to be drawn: 1 without lines or riffs, less the fewer it has |
-| `score`        | How well messages built on the entry landed, from the message history                |
+| Field          | What it is                                                                          |
+| -------------- | ----------------------------------------------------------------------------------- |
+| `speaker_rate` | How often the perspective is a speaker, from 0 to 1; one for the theme              |
+| `weight`       | How likely the entry is to be drawn: 0.5 with no lines or riffs, more with each one |
+| `score`        | How well messages built on the entry landed, from the message history               |
 
 ## The terminology file
 

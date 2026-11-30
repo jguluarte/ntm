@@ -40,6 +40,7 @@ what will get a reaction out of the user, good enough to show someone?
 | `finishing_tasks` | The level for done tasks, by name or in plain words; optional                             |
 | The reminder      | Which message it is, such as `morning`, `weekly` or `self-test`                           |
 | The theme         | The theme's name, such as `Casebook`                                                      |
+| Playful           | `yes` or `no`: whether an entry with no `playful` key of its own is played for jokes      |
 | The perspective   | Who or what tells the message: one entry of the theme, a speaker or a scene               |
 | The reference     | Another entry of the theme the message draws on                                           |
 | Maximum length    | The most characters the user's notifications allow in a title and in a message; optional  |
@@ -75,6 +76,10 @@ Look up the perspective's and the reference's entries. A line or riff from
 either may be used, bent to fit the message; none has to be. Drawing on an entry
 doesn't mean naming it. When you name one, use as much of its name as the user
 needs to know who or what it is.
+
+An entry's own `playful` key says whether it's played for jokes; without one, it
+follows Playful. Make no joke with or about an entry that isn't. The levels
+still set how hard the user is pressed.
 
 Each version covers every task and does what the sender's rule asks. Tasks that
 belong together may be told as one thing. The reference colours the message, as

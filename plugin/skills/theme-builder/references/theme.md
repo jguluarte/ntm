@@ -18,7 +18,7 @@ keep changing. Tell them when their world is thin.
 
 Their world, where they sit in it, and who talks to them. Then the kinds of
 messages they want to see: a joke, a jab, a roast, a running bit, a cheer, a
-moment played straight. Several can combine.
+line with no joke in it. Several can combine.
 
 Ask how their day maps onto the world, if it does at all: the weekly plan, and
 the morning, afternoon and evening reminders. The intro's example is one way;
@@ -73,6 +73,8 @@ time:
 | A speaker | How they sound, and at least 5 lines or riffs                               |
 | A moment  | What happened, and its callback (a line that nods to it)                    |
 | Any other | What it is, how it plays out in the world, and how to turn it toward a task |
+
+Write `playful: false` on an entry only when the user asked for no jokes on it.
 
 Write each entry file, a pool for each kind in the options file, with its
 `roles`, and the root's `files`.

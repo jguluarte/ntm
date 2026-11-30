@@ -16,8 +16,9 @@ keep changing. Tell them when their world is thin.
 
 ## The world
 
-Their world, where they sit in it, and who talks to them. Then what makes them
-open a reminder: a joke, a jab, a running bit. Several can combine.
+Their world, where they sit in it, and who talks to them. Then the kinds of
+messages they want to see: a joke, a jab, a roast, a running bit, a cheer, a
+moment played straight. Several can combine.
 
 Ask how their day maps onto the world, if it does at all: the weekly plan, and
 the morning, afternoon and evening reminders. The intro's example is one way;
@@ -25,8 +26,8 @@ it's theirs to decide. Ask too whether there is anything they don't want in it.
 
 Agree the theme's name with them, since it names each of the theme's files, and
 write it as the root's `theme`. Write the rest in its `world`: the world and
-where they sit in it, what hooks them, how their day maps onto it, what stays
-out, and who tells the story when no one in particular speaks.
+where they sit in it, the kinds of messages they want, how their day maps onto
+it, what stays out, and who tells the story when no one in particular speaks.
 
 Write any of the world's words a writer would otherwise get wrong in the
 terminology file.
@@ -67,11 +68,14 @@ kind, drawn as a reference, with one entry per moment.
 Choose keys that hold enough to write from many times, a different way each
 time:
 
-| Entry     | What its keys hold                                                                                |
-| --------- | ------------------------------------------------------------------------------------------------- |
-| A speaker | How they sound, and at least 5 lines or riffs                                                     |
-| A moment  | What happened, its callback (a line that nods to it), and `sincere: true` if it's played straight |
-| Any other | What it is, how it plays out in the world, and how to turn it toward a task                       |
+| Entry     | What its keys hold                                                          |
+| --------- | --------------------------------------------------------------------------- |
+| A speaker | How they sound, and at least 5 lines or riffs                               |
+| A moment  | What happened, and its callback (a line that nods to it)                    |
+| Any other | What it is, how it plays out in the world, and how to turn it toward a task |
+
+Mark an entry `sincere: true` only when the user asked for moments played
+straight.
 
 Write each entry file, a pool for each kind in the options file, with its
 `roles`, and the root's `files`.
@@ -92,8 +96,16 @@ When they choose Surprise me, ask for its yes in words a simple yes answers:
 you'll write entries true to their world and keep them all a surprise.
 
 A theme is sized to the user's Messages a week, in the Themes part of
-`%Settings`. For each of those messages, write at least 2 perspectives and 2
-references, and aim for 4 of each, so an entry comes back about once a month.
+`%Settings`:
+
+|         | Perspectives        | References          |
+| ------- | ------------------- | ------------------- |
+| Minimum | 2 × Messages a week | 2 × Messages a week |
+| Aim     | 4 × Messages a week | 4 × Messages a week |
+
+Setup's default is 16 messages a week, so the minimum is 32 perspectives and 32
+references, and the aim is 64 of each. At the aim, an entry comes back about
+once a month.
 
 Research their world broadly before you write: its whole cast, its places, its
 arcs and its moments. Search the web when you can. Write from across all of it.

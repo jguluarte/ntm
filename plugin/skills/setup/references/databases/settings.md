@@ -65,10 +65,13 @@ Claude's built-in browser
 ## Themes
 
 <!-- Each theme by its root's title, such as `Casebook.yaml`; the theme's name
-is that title without `.yaml`. Leave both empty: `ntm:theme-builder` fills them
-in when it switches a theme on. -->
+is that title without `.yaml`. Leave This week's theme and All themes empty:
+`ntm:theme-builder` fills them in when it switches a theme on. Messages a week
+is how many messages in their style their jobs send in a week: each reminder on
+each day it runs, plus the weekly message, such as 16. -->
 
 - This week's theme:
+- Messages a week:
 
 ### All themes
 

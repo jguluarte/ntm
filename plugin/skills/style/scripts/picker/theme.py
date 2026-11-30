@@ -117,6 +117,10 @@ class Theme:
     def perspectives(self):
         return self._speakers + self._other_perspectives
 
+    @property
+    def references(self):
+        return self._references
+
     def references_outside(self, kind):
         references = [
             option for option in self._references if option.kind != kind

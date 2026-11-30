@@ -41,9 +41,9 @@ brings your setup up to it on its own.
 ### `/ntm:theme-builder`
 
 Builds a theme with you from something you enjoy, like a show or a book. Setup
-runs it for your first theme; run it again any time you want another. Your
-themes take turns, a week each. If you stop partway, it picks up where you left
-off.
+runs it for your first theme; run it again any time you want another. It can
+also add to a theme you have, so its reminders repeat less. Your themes take
+turns, a week each. If you stop partway, it picks up where you left off.
 
 ## Task management
 

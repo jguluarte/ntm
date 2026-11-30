@@ -48,13 +48,15 @@ python3 ${CLAUDE_PLUGIN_ROOT}/skills/style/scripts/picker/pick_list.py draw \
     --options <the file> --count 25
 ```
 
-It prints the picks as a YAML list, in the order drawn:
+No entry comes back until the others that could take its place have had a turn,
+and no pair repeats while the perspective has another reference to draw. It
+prints the picks as a YAML list, in the order drawn:
 
 ```
-- perspective: characters/detective
-  reference: scenes/stakeout
 - perspective: scenes/stakeout
   reference: shared_lines/any_time
+- perspective: characters/detective
+  reference: scenes/stakeout
 ```
 
 ### 3. Save

@@ -18,7 +18,7 @@ class PickListTextTest(unittest.TestCase):
         expected = [
             "- perspective: characters/detective",
             "  reference: scenes/stakeout",
-            "- perspective: scenes/stakeout",
+            "- perspective: characters/detective",
             "  reference: shared_lines/any_time",
             "- perspective: scenes/stakeout",
             "  reference: shared_lines/any_time",

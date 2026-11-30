@@ -74,9 +74,6 @@ time:
 | A moment  | What happened, and its callback (a line that nods to it)                    |
 | Any other | What it is, how it plays out in the world, and how to turn it toward a task |
 
-Mark an entry `sincere: true` only when the user asked for moments played
-straight.
-
 Write each entry file, a pool for each kind in the options file, with its
 `roles`, and the root's `files`.
 

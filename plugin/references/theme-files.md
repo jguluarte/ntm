@@ -109,12 +109,11 @@ which is never an entry.
 Each entry is keyed by a slug, a short key such as `detective`, which the
 options file uses to name it. Within a theme, the entries of a kind share their
 keys, and their optional keys, when present, come in the same order. Key names
-are the theme's own, except `about`, `lines`, `riffs`, `line`, `bend` and
-`sincere`, which ntm reads. Prose sits in `>-` folded text.
+are the theme's own, except `about`, `lines`, `riffs`, `line` and `bend`, which
+ntm reads. Prose sits in `>-` folded text.
 
 An entry may carry `lines` it quotes, and `riffs`. A riff is a `line` plus a
-`bend`, which says how to turn the line toward a task. An entry marked
-`sincere: true` is never played for laughs.
+`bend`, which says how to turn the line toward a task.
 
 A theme may set entries aside for one of its `finishing_tasks` levels, keyed by
 the level's name: a kind of that name, or an entry of that name within a kind.

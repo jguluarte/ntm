@@ -47,8 +47,7 @@ class Picker:
         references = self.theme.references_outside(perspective.kind)
         unpaired = [
             reference for reference in references
-            if reference.draw_weight
-            and (perspective, reference) not in self._pairs
+            if (perspective, reference) not in self._pairs
         ]
         return unpaired or references
 

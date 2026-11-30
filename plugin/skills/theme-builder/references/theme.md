@@ -67,11 +67,14 @@ kind, drawn as a reference, with one entry per moment.
 Choose keys that hold enough to write from many times, a different way each
 time:
 
-| Entry     | What its keys hold                                                                                |
-| --------- | ------------------------------------------------------------------------------------------------- |
-| A speaker | How they sound, and at least 5 lines or riffs                                                     |
-| A moment  | What happened, its callback (a line that nods to it), and `sincere: true` if it's played straight |
-| Any other | What it is, how it plays out in the world, and how to turn it toward a task                       |
+| Entry     | What its keys hold                                                          |
+| --------- | --------------------------------------------------------------------------- |
+| A speaker | How they sound, and at least 5 lines or riffs                               |
+| A moment  | What happened, and its callback (a line that nods to it)                    |
+| Any other | What it is, how it plays out in the world, and how to turn it toward a task |
+
+Mark an entry `sincere: true` only when the user says their theme plays it
+straight. Whether anything is played straight is theirs to say, never yours.
 
 Write each entry file, a pool for each kind in the options file, with its
 `roles`, and the root's `files`.

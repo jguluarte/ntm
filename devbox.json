@@ -3,6 +3,7 @@
     "packages": [
         "prettier@3.9.10",
         "markdownlint-cli2@0.24.0",
+        "editorconfig-checker@4.0.2",
         "direnv@2.38.2",
         "bats@1.14.0",
         "jq@1.8.2",

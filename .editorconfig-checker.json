@@ -1,0 +1,3 @@
+{
+    "Exclude": ["^devbox\\.lock$", "^plugin/\\.claude-plugin/plugin\\.json$"]
+}

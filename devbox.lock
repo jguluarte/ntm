@@ -115,6 +115,44 @@
         }
       }
     },
+    "editorconfig-checker@4.0.2": {
+      "last_modified": "2026-12-03T14:10:04Z",
+      "resolved": "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18#editorconfig-checker",
+      "source": "devbox-search",
+      "version": "4.0.2",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/f7l4wbbxawbwy2a75pba7g1d7nvhpkah-editorconfig-checker-4.0.2",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/f7l4wbbxawbwy2a75pba7g1d7nvhpkah-editorconfig-checker-4.0.2"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/izhxxjkhbyfjzs8h1mx1kk9c5h565cr3-editorconfig-checker-4.0.2",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/izhxxjkhbyfjzs8h1mx1kk9c5h565cr3-editorconfig-checker-4.0.2"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/6s6nsl5943196r5x2il3hxjq3k7vqmah-editorconfig-checker-4.0.2",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/6s6nsl5943196r5x2il3hxjq3k7vqmah-editorconfig-checker-4.0.2"
+        }
+      }
+    },
     "github:NixOS/nixpkgs/nixpkgs-unstable": {
       "last_modified": "2026-10-24T11:44:37Z",
       "resolved": "github:NixOS/nixpkgs/d3b13ad75cc492690728f9307e443dec9ef9a20e?lastModified=1792842277"

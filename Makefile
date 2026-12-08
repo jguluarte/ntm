@@ -1,14 +1,10 @@
 
-.PHONY: lint lint-markdown lint-yaml lint-python lint-absolute-line-length
+.PHONY: lint lint-markdown lint-yaml lint-python lint-editorconfig
 .PHONY: lint-fix test test-names test-picker test-plugin
 
-LINT_FILES := $(shell git ls-files -- ':(attr:!skip-absolute-line-length)')
 YAML_FILES := $(shell git ls-files -- '*.yml' '*.yaml')
 
-TOO_LONG = length > $(ABSOLUTE_MAXIMUM_LINE_LENGTH)
-REPORT = { print FILENAME; bad = 1; nextfile } END { exit bad }
-
-lint: lint-markdown lint-yaml lint-python lint-absolute-line-length
+lint: lint-markdown lint-yaml lint-python lint-editorconfig
 	prettier --check .
 
 lint-markdown:
@@ -20,8 +16,8 @@ lint-yaml:
 lint-python:
 	ruff check
 
-lint-absolute-line-length:
-	@awk '$(TOO_LONG) $(REPORT)' $(LINT_FILES)
+lint-editorconfig:
+	editorconfig-checker
 
 lint-fix:
 	prettier --write .
